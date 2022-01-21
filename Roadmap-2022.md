@@ -13,7 +13,7 @@ year. This assessment will then be used to set up a roadmap for Gluu SAML IDP.
 
  In this section, we aggregate all of the information at hand in order to achieve our 
 goal. These range from commonly reported issues by customers, to sought after features
-not yet implement. This should also take account the relationship SAML IDP has with 
+not yet implemented. This should also take account the relationship SAML IDP has with 
 Gluu products in order to ensure alignment between SAML IDP and other Gluu products. 
 
 #### 2 - 1 Runtime Errors

@@ -43,10 +43,8 @@ It would be important to do some re-organization and prioritization.
 #### 2 - 4 Changing Relationship To Gluu Flex 
 
   In Gluu 4.x and below , SAML IDP has a dependency on the oxTrust project , relying on it 
-both for UI management and generation of it's configuration files. With the retirement of 
-oxTrust in Gluu Flex and it's replacement by a new Admin UI, things will be a bit different.
-In addition, means to manipulate SAML IDP configuration in storage (Trust relationships, etc..) 
-needs to be added as a plugin/extension to the Jans Config Api. 
+both for UI management and generation of it's configuration files. If we are to support the
+Shib IDP in Gluu Flex, we'll need to write a config-api plugin and admin-ui plugin.
 
 
 #### 2 - 5 Features and Enhancements Stemming From Chat Discussions

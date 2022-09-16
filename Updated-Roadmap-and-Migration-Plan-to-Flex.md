@@ -2,9 +2,9 @@
 
 ## 1 - Background , Objective and Contents of the Document
 
-   Back in January,  a [[Roadmap-2022|roadmap]] for oxShibboleth was established. Some of the items on this list 
+   Back in January,  a [[roadmap|Roadmap-2022]] for oxShibboleth was established. Some of the items on this list 
 were completed , most were not. In addition , there has been an increasing demand for a Shibboleth based solution 
-in Gluu Flex. A [[Gluu-Flex-Migration|document]] was produced too but with no clear execution plan. The goal of this 
+in Gluu Flex. A [[document|Gluu-Flex-Migration]] was produced too but with no clear execution plan. The goal of this 
 document is to consolidate both and provide a clear roadmap ahead for oxShibboleth and it's equivalent in Gluu Flex. 
 Work will be divided in tasks. Each task will be assigned a task group and an iteration. Task groups put together related
 tasks. Iterations group tasks in terms of schedule (which group of tasks to work on next).

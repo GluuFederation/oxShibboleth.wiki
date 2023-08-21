@@ -6,6 +6,10 @@ At the current process possible successful result with small changes (easy to ma
 # Idea
 The main target is to add Serialization support to required beans and use Jetty session-store-jdbc to allow session clustering
 
+# Thought
+1. During serialization our custom code log `Skipping serialization of CLASS`. it's not major issue because objects like `class org.glassfish.json.JsonBuilderFactoryImpl`, `net.shibboleth.utilities.java.support.logic.PredicateSupport$$Lambda$535/0x000000010077e040@24a9de9c` IDP classes initialize on creation.
+2. The main target is to fix deserialization process and check if with current changes to IDP it's possible to use clustering. After that, it will be clear whether or not to continue this work.
+
 # Code an latest patches
 
 The code and version below are for CE 4.5.2 and Jetty 10.0.15
@@ -70,3 +74,6 @@ CHANGE COLUMN `map` `map` MEDIUMBLOB NULL DEFAULT NULL ;
 
 10. Open https://samltest.id/start-idp-test and trigger login.
 11. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt
+
+# Problems
+1. There is issue with deserialization object. I think in our jetty serialization code there is bug which need to fix. We can take object in base64 from log and try deserialize to understand on which object it fails and fix after that serialization part.

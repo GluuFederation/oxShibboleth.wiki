@@ -1,1 +1,65 @@
-The main issue with IDP clustering
+# Preambule
+
+The main problem with IDP clustering is related to IDP [development](https://shibboleth.atlassian.net/wiki/spaces/IDP4/pages/1265631729/Clustering#Conversational-State) model. The target of this update is to try to make session serializable.
+At the current process possible successful result with small changes (easy to maintain in future) to code is evaluated as 50/50.
+
+# Code an latest patches
+
+The code and version below are for CE 4.5.2 and Jetty 10.0.15
+```
+git clone https://git.shibboleth.net/git/java-opensaml
+git checkout 4.3.0
+git clone https://git.shibboleth.net/git/java-identity-provider
+git checkout 4.3.1
+git clone https://git.shibboleth.net/git/java-support
+git checkout 8.4.0
+
+git clone https://github.com/eclipse/jetty.project
+git checkout jetty-10.0.15
+
+```
+Apply patches to projects above: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/patches
+After applying all these patches it's possible to build any module of this projects with command like:
+`mvn -Dmaven.test.skip=true clean package install`
+
+# Build
+Build next libraries and update manually `https://maven.gluu.org/maven/org/gluu/oxshibbolethIdp/4.5.2.Final/oxshibbolethIdp-4.5.2.Final.war`
+
+# CE deployment
+1. Install and configure IDP.
+2. Add session-store-jdbc module
+```
+su - jetty
+/opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=session-store-jdbc
+/opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=ext
+```
+3. Update /opt/gluu/jetty/idp/start.d/session-store-jdbc.ini
+
+```
+...
+db-connection-type=driver
+jetty.session.jdbc.driverClass=com.mysql.jdbc.Driver
+jetty.session.jdbc.driverUrl=jdbc:mysql://127.0.0.1:3306/session?user=session&password=secret
+...
+```
+
+4. Download https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar into /opt/gluu/jetty/idp/lib/ext
+5. apt install mysql-server
+6. mysql -u root -p
+
+```
+CREATE DATABASE session;
+CREATE USER 'session'@'localhost' IDENTIFIED WITH mysql_native_password BY 'secret';
+GRANT ALL PRIVILEGES ON session.* TO 'session'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+EXIT
+```
+
+7. service idp restart
+8. tail -f 2023_08_18.jetty.log
+9. Increase map column size:
+
+ALTER TABLE `session`.`JettySessions` 
+CHANGE COLUMN `map` `map` MEDIUMBLOB NULL DEFAULT NULL ;
+
+10. Open https://samltest.id/start-idp-test and trigger login.

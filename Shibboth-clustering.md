@@ -1,6 +1,7 @@
 # Preambule
 
-The main problem with IDP clustering is related to IDP [development](https://shibboleth.atlassian.net/wiki/spaces/IDP4/pages/1265631729/Clustering#Conversational-State) model. The target of this update is to try to make session serializable.
+The main problem with IDP clustering is related to IDP [development](https://shibboleth.atlassian.net/wiki/spaces/IDP4/pages/1265631729/Clustering#Conversational-State) model. The target of this update is to try to make session serializable. Also in session objects there are a lot of application level services which make this task much harder.
+
 At the current process possible successful result with small changes (easy to maintain in future) to code is evaluated as 50/50.
 
 # Idea

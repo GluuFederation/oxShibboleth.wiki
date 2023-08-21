@@ -1,14 +1,12 @@
 # Preambule
 
-The main problem with IDP clustering is related to IDP [development](https://shibboleth.atlassian.net/wiki/spaces/IDP4/pages/1265631729/Clustering#Conversational-State) model. The target of this update is to try to make session serializable. Also in session objects there are a lot of application level services which make this task much harder.
-
-At the current process possible successful result with small changes (easy to maintain in future) to code is evaluated as 50/50.
+The main problem with IDP clustering is related to IDP [development](https://shibboleth.atlassian.net/wiki/spaces/IDP4/pages/1265631729/Clustering#Conversational-State) model. The target of this update is to try to make session serializable. Also in the session objects, there are several application level services which make this task much harder.
 
 # Idea
-The main target is to add Serialization support to required beans and use Jetty session-store-jdbc to allow session clustering
+The main target is to add Serialization support to the required beans and use Jetty session-store-jdbc to allow session clustering
 
 # Thought
-1. During serialization our custom code log `Skipping serialization of CLASS`. it's not major issue because objects like `class org.glassfish.json.JsonBuilderFactoryImpl`, `net.shibboleth.utilities.java.support.logic.PredicateSupport$$Lambda$535/0x000000010077e040@24a9de9c` IDP classes initialize on creation.
+1. During serialization our custom code log `Skipping serialization of CLASS`--it's not major issue because objects like `class org.glassfish.json.JsonBuilderFactoryImpl`, `net.shibboleth.utilities.java.support.logic.PredicateSupport$$Lambda$535/0x000000010077e040@24a9de9c` IDP classes initialize on creation.
 2. The main target is to fix deserialization process and check if with current changes to IDP it's possible to use clustering. After that, it will be clear whether or not to continue this work.
 
 # Code an latest patches
@@ -77,4 +75,4 @@ CHANGE COLUMN `map` `map` MEDIUMBLOB NULL DEFAULT NULL ;
 11. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt
 
 # Problems
-1. There is issue with deserialization object. I think in our jetty serialization code there is bug which need to fix. We can take object in base64 from log and try deserialize to understand on which object it fails and fix after that serialization part.
+1. There is an issue with deserialization object. I think in our jetty serialization code, there is bug which need to fix. We can take object in base64 from log and try deserialize to understand on which object it fails and fix after that serialization part.

@@ -3,6 +3,9 @@
 The main problem with IDP clustering is related to IDP [development](https://shibboleth.atlassian.net/wiki/spaces/IDP4/pages/1265631729/Clustering#Conversational-State) model. The target of this update is to try to make session serializable.
 At the current process possible successful result with small changes (easy to maintain in future) to code is evaluated as 50/50.
 
+# Idea
+The main target is to add Serialization support to required beans and use Jetty session-store-jdbc to allow session clustering
+
 # Code an latest patches
 
 The code and version below are for CE 4.5.2 and Jetty 10.0.15
@@ -23,7 +26,10 @@ After applying all these patches it's possible to build any module of this proje
 `mvn -Dmaven.test.skip=true clean package install`
 
 # Build
-Build next libraries and update manually `https://maven.gluu.org/maven/org/gluu/oxshibbolethIdp/4.5.2.Final/oxshibbolethIdp-4.5.2.Final.war`
+Build next libraries and update manually `https://maven.gluu.org/maven/org/gluu/oxshibbolethIdp/4.5.2.Final/oxshibbolethIdp-4.5.2.Final.war`:
+`idp-authn-api-4.3.1.jar, idp-saml-api-4.3.1.jar, idp-ui-4.3.1.jar, java-support-8.4.0.jar, opensaml-core-4.3.0.jar, opensaml-messaging-api-4.3.0.jar, opensaml-profile-api-4.3.0.jar, opensaml-saml-api-4.3.0.jar, opensaml-security-api-4.3.0.jar, opensaml-storage-impl-4.3.0.jar, opensaml-xmlsec-api-4.3.0.jar, opensaml-xmlsec-impl-4.3.0.jar`
+
+Build `jetty-server-10.0.15.jar` and deploy it into `jetty-home\lib` on Gluu CE server.
 
 # CE deployment
 1. Install and configure IDP.
@@ -63,3 +69,4 @@ ALTER TABLE `session`.`JettySessions`
 CHANGE COLUMN `map` `map` MEDIUMBLOB NULL DEFAULT NULL ;
 
 10. Open https://samltest.id/start-idp-test and trigger login.
+11. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt

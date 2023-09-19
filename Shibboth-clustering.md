@@ -7,7 +7,7 @@ The main target is to add Serialization support to the required beans and use Je
 
 # Thought
 1. During serialization our custom code log `Skipping serialization of CLASS`--it's not major issue because objects like `class org.glassfish.json.JsonBuilderFactoryImpl`, `net.shibboleth.utilities.java.support.logic.PredicateSupport$$Lambda$535/0x000000010077e040@24a9de9c` IDP classes initialize on creation.
-2. The main target is to fix deserialization process and check if with current changes to IDP it's possible to use clustering. After that, it will be clear whether or not to continue this work.
+2. ~~The main target is to fix deserialization process and check if with current changes to IDP it's possible to use clustering.~~ After that, it will be clear whether or not to continue this work.
 
 # Code an latest patches
 
@@ -30,7 +30,13 @@ After applying all these patches it's possible to build any module of this proje
 
 # Build
 Build next libraries and update manually `https://maven.gluu.org/maven/org/gluu/oxshibbolethIdp/4.5.2.Final/oxshibbolethIdp-4.5.2.Final.war`:
-`idp-authn-api-4.3.1.jar, idp-saml-api-4.3.1.jar, idp-ui-4.3.1.jar, java-support-8.4.0.jar, opensaml-core-4.3.0.jar, opensaml-messaging-api-4.3.0.jar, opensaml-profile-api-4.3.0.jar, opensaml-saml-api-4.3.0.jar, opensaml-security-api-4.3.0.jar, opensaml-storage-impl-4.3.0.jar, opensaml-xmlsec-api-4.3.0.jar, opensaml-xmlsec-impl-4.3.0.jar`
+
+```
+idp-attribute-api-4.3.1.jar, idp-authn-api-4.3.1.jar, idp-saml-api-4.3.1.jar, idp-ui-4.3.1.jar,
+java-support-8.4.0.jar,
+opensaml-core-4.3.0.jar, opensaml-messaging-api-4.3.0.jar, opensaml-profile-api-4.3.0.jar, opensaml-saml-api-4.3.0.jar,
+opensaml-security-api-4.3.0.jar, opensaml-storage-impl-4.3.0.jar, opensaml-xmlsec-api-4.3.0.jar, opensaml-xmlsec-impl-4.3.0.jar
+```
 
 Build `jetty-server-10.0.15.jar` and deploy it into `jetty-home\lib` on Gluu CE server.
 
@@ -75,4 +81,7 @@ CHANGE COLUMN `map` `map` MEDIUMBLOB NULL DEFAULT NULL ;
 11. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt
 
 # Problems
-1. There is an issue with deserialization object. I think in our jetty serialization code, there is bug which need to fix. We can take object in base64 from log and try deserialize to understand on which object it fails and fix after that serialization part.
+1. ~~There is an issue with deserialization object. I think in our jetty serialization code, there is bug which need to fix. We can take object in base64 from log and try deserialize to understand on which object it fails and fix after that serialization part.~~
+
+# What next
+1. After checking in cluster we should get more details if after de serialization there is no NPE and other issues... 

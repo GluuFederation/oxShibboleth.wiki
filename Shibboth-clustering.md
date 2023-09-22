@@ -46,6 +46,7 @@ Build `jetty-server-10.0.15.jar` and deploy it into `jetty-home\lib` on Gluu CE 
 ```
 su - jetty
 /opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=session-store-jdbc
+/opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=session-cache-null
 /opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=ext
 ```
 3. Update /opt/gluu/jetty/idp/start.d/session-store-jdbc.ini
@@ -74,8 +75,10 @@ EXIT
 8. tail -f 2023_08_18.jetty.log
 9. Increase map column size:
 
+```
 ALTER TABLE `session`.`JettySessions` 
 CHANGE COLUMN `map` `map` MEDIUMBLOB NULL DEFAULT NULL ;
+```
 
 10. Open https://samltest.id/start-idp-test and trigger login.
 11. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt

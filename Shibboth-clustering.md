@@ -65,10 +65,17 @@ jetty.session.jdbc.driverClass=com.mysql.jdbc.Driver
 jetty.session.jdbc.driverUrl=jdbc:mysql://127.0.0.1:3306/session?user=session&password=secret
 ...
 ```
-
-4. Download https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar into /opt/gluu/jetty/idp/lib/ext
-5. apt install mysql-server
-6. mysql -u root -p
+4. Update /opt/gluu/jetty/idp/start.d/session-cache-null.ini
+```
+...
+jetty.session.saveOnCreate=true
+#jetty.session.removeUnloadableSessions=false
+jetty.session.flushOnResponseCommit=true
+...
+```
+5. Download https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar into /opt/gluu/jetty/idp/lib/ext
+6. apt install mysql-server
+7. mysql -u root -p
 
 ```
 CREATE DATABASE session;
@@ -77,15 +84,14 @@ GRANT ALL PRIVILEGES ON session.* TO 'session'@'localhost' WITH GRANT OPTION;
 FLUSH PRIVILEGES;
 EXIT
 ```
-
-7. service idp restart
-8. tail -f 2023_08_18.jetty.log
-9. Open https://samltest.id/start-idp-test and trigger login.
+8. service idp restart
+9. tail -f 2023_08_18.jetty.log
+10. Open https://samltest.id/start-idp-test and trigger login.
 10. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt
 
 Jetty module `session-store-jdbc-extended` has 2 additional properties:
-`jetty.session.lockTime.millis` allow to configure delay between session persistence and loading.
-`jetty.session.serialization.log.skipped` allow to specify if module should log skipped (un-serialized) objects and their classes.
+ - `jetty.session.lockTime.millis` allow to configure delay between session persistence and loading.
+ - `jetty.session.serialization.log.skipped` allow to specify if module should log skipped (un-serialized) objects and their classes.
 
 # Problems
 1. ~~There is an issue with deserialization object. I think in our jetty serialization code, there is bug which need to fix. We can take object in base64 from log and try deserialize to understand on which object it fails and fix after that serialization part.~~

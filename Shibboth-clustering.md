@@ -3,11 +3,12 @@
 The main problem with IDP clustering is related to IDP [development](https://shibboleth.atlassian.net/wiki/spaces/IDP4/pages/1265631729/Clustering#Conversational-State) model. The target of this update is to try to make session serializable. Also in the session objects, there are several application level services which make this task much harder.
 
 # Idea
-The main target is to add Serialization support to the required beans and use Jetty session-store-jdbc to allow session clustering
+1. Update IDP code to allow serialize session attributes.
+2. Fix issue in spring-webflow serialization [code](https://github.com/spring-projects/spring-webflow/blob/2.5.1.RELEASE/spring-webflow/src/main/java/org/springframework/webflow/engine/impl/FlowSessionImpl.java#L160C28-L160C28) which led to NPE.
+3. Write jetty [plugin](https://github.com/GluuFederation/oxCore/tree/version_4.5.3/jetty-session-store-jdbc-extended) to allow serialize big data and skip un-serialized (not required) objects.
 
 # Thought
 1. During serialization our custom code log `Skipping serialization of CLASS`--it's not major issue because objects like `class org.glassfish.json.JsonBuilderFactoryImpl`, `net.shibboleth.utilities.java.support.logic.PredicateSupport$$Lambda$535/0x000000010077e040@24a9de9c` IDP classes initialize on creation.
-2. ~~The main target is to fix deserialization process and check if with current changes to IDP it's possible to use clustering.~~ After that, it will be clear whether or not to continue this work.
 
 # Code an latest patches
 
@@ -42,16 +43,22 @@ Build `jetty-server-10.0.15.jar` and deploy it into `jetty-home\lib` on Gluu CE 
 
 # CE deployment
 1. Install and configure IDP.
-2. Add session-store-jdbc module
+2. Download jetty module `session-store-jdbc-extended` [configuration](https://maven.gluu.org/maven/org/gluu/jetty/session-store-jdbc-extended/10.0.15/session-store-jdbc-extended-10.0.15-config.jar) and unpack it into `/opt/jetty-10.0/jetty-home-10.0.15`. `META-INF` folder is not needed and must be omitted during unpack.
+3. Download jetty module `session-store-jdbc-extended` [library](https://maven.gluu.org/maven/org/gluu/jetty/session-store-jdbc-extended/10.0.15/session-store-jdbc-extended-10.0.15.jar) and put it into `/opt/jetty-10.0/jetty-home-10.0.15/lib`. 
+
+2. Add `session-store-jdbc-extended` and other required modules
 ```
 su - jetty
-/opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=session-store-jdbc
+/opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=session-store-jdbc-extended
 /opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=session-cache-null
 /opt/jre/bin/java -jar /opt/jetty/start.jar jetty.home=/opt/jetty jetty.base=/opt/gluu/jetty/idp --add-module=ext
 ```
-3. Update /opt/gluu/jetty/idp/start.d/session-store-jdbc.ini
+3. Update /opt/gluu/jetty/idp/start.d/session-store-jdbc-extended.ini
 
 ```
+...
+#jetty.session.lockTime.millis=1000
+#jetty.session.serialization.log.skipped=true
 ...
 db-connection-type=driver
 jetty.session.jdbc.driverClass=com.mysql.jdbc.Driver

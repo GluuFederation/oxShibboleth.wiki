@@ -43,8 +43,8 @@ Build `jetty-server-10.0.15.jar` and deploy it into `jetty-home\lib` on Gluu CE 
 
 # CE deployment
 1. Install and configure IDP.
-2. Download jetty module `session-store-jdbc-extended` [configuration](https://maven.gluu.org/maven/org/gluu/jetty/session-store-jdbc-extended/10.0.15/session-store-jdbc-extended-10.0.15-config.jar) and unpack it into `/opt/jetty-10.0/jetty-home-10.0.15`. `META-INF` folder is not needed and must be omitted during unpack.
-3. Download jetty module `session-store-jdbc-extended` [library](https://maven.gluu.org/maven/org/gluu/jetty/session-store-jdbc-extended/10.0.15/session-store-jdbc-extended-10.0.15.jar) and put it into `/opt/jetty-10.0/jetty-home-10.0.15/lib`. 
+2. Download jetty module `session-store-jdbc-extended` [configuration](https://maven.gluu.org/maven/org/gluu/jetty/session-store-jdbc-extended/10.0.15/session-store-jdbc-extended-10.0.15-config.jar) and unpack it into `/opt/jetty-10.0/jetty-home-10.0.15`. `META-INF` folder is not needed and must be omitted during unpack. Make sure that jetty and plugin version is the same.
+3. Download jetty module `session-store-jdbc-extended` [library](https://maven.gluu.org/maven/org/gluu/jetty/session-store-jdbc-extended/10.0.15/session-store-jdbc-extended-10.0.15.jar) and put it into `/opt/jetty-10.0/jetty-home-10.0.15/lib`. Make sure that jetty and plugin version is the same.
 
 2. Add `session-store-jdbc-extended` and other required modules
 ```
@@ -80,15 +80,12 @@ EXIT
 
 7. service idp restart
 8. tail -f 2023_08_18.jetty.log
-9. Increase map column size:
+9. Open https://samltest.id/start-idp-test and trigger login.
+10. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt
 
-```
-ALTER TABLE `session`.`JettySessions` 
-CHANGE COLUMN `map` `map` MEDIUMBLOB NULL DEFAULT NULL ;
-```
-
-10. Open https://samltest.id/start-idp-test and trigger login.
-11. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt
+Jetty module `session-store-jdbc-extended` has 2 additional properties:
+`jetty.session.lockTime.millis` allow to configure delay between session persistence and loading.
+`jetty.session.serialization.log.skipped` allow to specify if module should log skipped (un-serialized) objects and their classes.
 
 # Problems
 1. ~~There is an issue with deserialization object. I think in our jetty serialization code, there is bug which need to fix. We can take object in base64 from log and try deserialize to understand on which object it fails and fix after that serialization part.~~

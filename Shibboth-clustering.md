@@ -7,8 +7,58 @@ The main problem with IDP clustering is related to IDP [development](https://shi
 2. Fix issue in spring-webflow serialization [code](https://github.com/spring-projects/spring-webflow/blob/2.5.1.RELEASE/spring-webflow/src/main/java/org/springframework/webflow/engine/impl/FlowSessionImpl.java#L160C28-L160C28) which led to NPE.
 3. Write jetty [plugin](https://github.com/GluuFederation/oxCore/tree/version_4.5.3/jetty-session-store-jdbc-extended) to allow serialize big data and skip un-serialized (not required) objects.
 
+# Benchmarking
+
+In this testing test server has 8 CPU and 32 GiB of memory.
+
+1. Test with 2 IDP instances with sessions serialization:
+
+- Number of threads: 70
+- Loop count: 30
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2.png)
+
+
+- Number of threads 70
+- Loop count: 215
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_15k.png)
+
+- CPU usage:
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_cpu.png)
+
+2. Test with 3 IDP instances with sessions serialization:
+
+- Number of threads: 70
+- Loop count: 30
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_3.png)
+
+- CPU usage:
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_3_cpu.png)
+
+
+3. Test with 2 IDP instances without sessions serialization but with sticky sessions:
+
+- Number of threads: 70
+- Loop count: 215
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2_15k.png)
+
+- CPU usage:
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2_15k_cpu.png)
+
+## Result description
+
+1. IDP with session serialization works well but this adds additional CPU usage.
+2. The main issue with IDP session is session objects size. Serialized data size is 80 KiB. As result serialization/de-serialization requires a lot of CPU resources. It's possible to significantly reduce CPU load by implementing `Externalizable` interface in serializable objects. This should allows to get similar CPU load picture in compare to tests with sticky sessions.
+3. According to MySQL CPU usage sessions serialization not adds BIG DB load. Also it's possible to store IDP session data and oxAuth session data in second DB if needed.
+
 # Thought
-1. During serialization our custom code log `Skipping serialization of CLASS`--it's not major issue because objects like `class org.glassfish.json.JsonBuilderFactoryImpl`, `net.shibboleth.utilities.java.support.logic.PredicateSupport$$Lambda$535/0x000000010077e040@24a9de9c` IDP classes initialize on creation.
+1. During serialization our jetty serialization plugin log `Skipping serialization of CLASS`. It's not major issue because variables with objects like `class org.glassfish.json.JsonBuilderFactoryImpl`, `net.shibboleth.utilities.java.support.logic.PredicateSupport$$Lambda$535/0x000000010077e040@24a9de9c`, etc IDP classes initialize on creation.
 
 # Code an latest patches
 

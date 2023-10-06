@@ -71,9 +71,6 @@ git checkout 4.3.1
 git clone https://git.shibboleth.net/git/java-support
 git checkout 8.4.0
 
-git clone https://github.com/eclipse/jetty.project
-git checkout jetty-10.0.15
-
 ```
 Apply patches to projects above: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/patches
 After applying all these patches it's possible to build any module of this projects with command like:
@@ -84,12 +81,12 @@ Build next libraries and update manually `https://maven.gluu.org/maven/org/gluu/
 
 ```
 idp-attribute-api-4.3.1.jar, idp-authn-api-4.3.1.jar, idp-saml-api-4.3.1.jar, idp-ui-4.3.1.jar,
-java-support-8.4.0.jar,
-opensaml-core-4.3.0.jar, opensaml-messaging-api-4.3.0.jar, opensaml-profile-api-4.3.0.jar, opensaml-saml-api-4.3.0.jar,
-opensaml-security-api-4.3.0.jar, opensaml-storage-impl-4.3.0.jar, opensaml-xmlsec-api-4.3.0.jar, opensaml-xmlsec-impl-4.3.0.jar
-```
 
-Build `jetty-server-10.0.15.jar` and deploy it into `jetty-home\lib` on Gluu CE server.
+java-support-8.4.0.jar,
+
+opensaml-core-4.3.0.jar, opensaml-messaging-api-4.3.0.jar, opensaml-saml-api-4.3.0.jar, opensaml-saml-impl-4.3.0.jar,
+opensaml-security-api-4.3.0.jar, opensaml-xmlsec-api-4.3.0.jar, opensaml-xmlsec-impl-4.3.0.jar
+```
 
 # CE deployment
 1. Install and configure IDP.
@@ -107,7 +104,9 @@ su - jetty
 
 ```
 ...
-#jetty.session.lockTime.millis=1000
+jetty.session.savePeriod.seconds=50
+#jetty.session.lockTime.millis=0
+#jetty.session.delayTime.millis=250
 #jetty.session.serialization.log.skipped=true
 ...
 db-connection-type=driver

@@ -59,9 +59,9 @@ su - jetty
 
 ```
 ...
-jetty.session.savePeriod.seconds=50
+jetty.session.savePeriod.seconds=10
 #jetty.session.lockTime.millis=0
-#jetty.session.delayTime.millis=250
+jetty.session.delayTime.millis=0
 #jetty.session.serialization.log.skipped=true
 ...
 db-connection-type=driver
@@ -112,14 +112,8 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 
 1. Test with 2 IDP instances with sessions serialization:
 
-- Number of threads: 70
-- Loop count: 30
-
-![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2.png)
-
-
 - Number of threads 70
-- Loop count: 215
+- Loop count: 250
 
 ![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_15k.png)
 
@@ -130,7 +124,7 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 2. Test with 3 IDP instances with sessions serialization:
 
 - Number of threads: 70
-- Loop count: 30
+- Loop count: 250
 
 ![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_3.png)
 
@@ -153,7 +147,7 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 ## Result description
 
 1. IDP with session serialization works well but this adds additional CPU usage.
-2. The main issue with IDP session is session objects size. Serialized data size is 80 KiB. As result serialization/de-serialization requires a lot of CPU resources. It's possible to significantly reduce CPU load by implementing `Externalizable` interface in serializable objects. This should allows to get similar CPU load picture in compare to tests with sticky sessions.
+2. The main issue with IDP session is session objects size. Serialized data size is 70 KiB. As result serialization/de-serialization requires a lot of CPU resources. It's possible to significantly reduce CPU load by implementing `Externalizable` interface in serializable objects. This should allows to get similar CPU load picture in compare to tests with sticky sessions.
 3. According to MySQL CPU usage sessions serialization not adds BIG DB load. Also it's possible to store IDP session data and oxAuth session data in second DB if needed.
 
 # Support

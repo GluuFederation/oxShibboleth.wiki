@@ -61,13 +61,20 @@ su - jetty
 ...
 jetty.session.savePeriod.seconds=10
 #jetty.session.lockTime.millis=0
-jetty.session.delayTime.millis=0
+#jetty.session.delayTime.millis=0
 #jetty.session.serialization.log.skipped=true
+#jetty.session.serialization.compress.data=false
+
 ...
 db-connection-type=driver
 jetty.session.jdbc.driverClass=com.mysql.jdbc.Driver
 jetty.session.jdbc.driverUrl=jdbc:mysql://127.0.0.1:3306/session?user=session&password=secret
 ...
+
+...
+jetty.session.jdbc.blobType=mediumblob
+...
+
 ```
 4. Update /opt/gluu/jetty/idp/start.d/session-cache-null.ini
 ```
@@ -110,27 +117,27 @@ Jetty module `session-store-jdbc-extended` has 2 additional properties:
 
 In this testing test server has 8 CPU and 32 GiB of memory.
 
-1. Test with 2 IDP instances with sessions serialization:
+1. Test with 2 IDP instances with sessions serialization and session data compression on:
 
 - Number of threads 70
 - Loop count: 250
 
-![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_15k.png)
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_compression.png)
 
-- CPU usage:
+- CPU usage: Min: 77.5 Mean: 85.5 Max 92.0
 
-![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_cpu.png)
+[Detailed server load](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_compression_cpu.png)
 
-2. Test with 3 IDP instances with sessions serialization:
+2. Test with 2 IDP instances with sessions serialization and session data compression off:
 
 - Number of threads: 70
 - Loop count: 250
 
-![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_3.png)
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_no_compression.png)
 
-- CPU usage:
+- CPU usage: Min: 75.6 Mean: 80.4 Max 85.3
 
-![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_3_cpu.png)
+[Detailed server load](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_no_compression_cpu.png)
 
 
 3. Test with 2 IDP instances without sessions serialization but with sticky sessions:

@@ -146,15 +146,16 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 
 ![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2.png)
 
-- CPU usage:
+- CPU usage: Min: 29.8 Mean: 31.2 Max 32.5
 
 [Detailed server load](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2_cpu.png)
 
 ## Result description
 
-1. IDP with session serialization works well but this adds additional CPU usage.
-2. The main issue with IDP session is session objects size. Serialized data size is 70 KiB. As result serialization/de-serialization requires a lot of CPU resources. It's possible to significantly reduce CPU load by implementing `Externalizable` interface in serializable objects. This should allows to get similar CPU load picture in compare to tests with sticky sessions.
-3. According to MySQL CPU usage sessions serialization not adds BIG DB load. Also it's possible to store IDP session data and oxAuth session data in second DB if needed.
+1. IDP with session serialization works well but this adds additional CPU usage (2.5 times higher).
+2. Req/sec in both approach has difference in 3 req/sec. This is result of higher CPU usage.
+3. The main issue with IDP session is session objects size. Serialized data size is 70 KiB (compresses 30 KiB). As result serialization/de-serialization requires a lot of CPU resources. It's possible to significantly reduce CPU load by implementing `Externalizable` interface in serializable objects. This should allows to get similar CPU load picture in compare to tests with sticky sessions.
+4. According to MySQL CPU usage sessions serialization not adds BIG DB load. Also it's possible to store IDP session data and oxAuth session data in second DB if needed.
 
 # Support
 This update add few classes to IDP code. Most updates are related to adding `java.io.Serializable` to required session beans. Hence code support should be simple unless IDP team will not apply major changes to projects. During update to next IPD version we need to update these [properties](https://github.com/GluuFederation/oxShibboleth/blob/version_4.5.3/pom.xml#L15-L20) to conform actual versions of this release:

@@ -143,13 +143,13 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 3. Test with 2 IDP instances without sessions serialization but with sticky sessions:
 
 - Number of threads: 70
-- Loop count: 215
+- Loop count: 250
 
-![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2_15k.png)
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2.png)
 
 - CPU usage:
 
-![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2_15k_cpu.png)
+[Detailed server load](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/sticky_session_threads_70_pods_2_cpu.png)
 
 ## Result description
 

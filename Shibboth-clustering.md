@@ -107,7 +107,6 @@ EXIT;
 8. `service idp restart`
 9. `tail -f 2023_08_18.jetty.log`
 10. Open https://samltest.id/start-idp-test and trigger login.
-10. Current result: https://github.com/GluuFederation/oxShibboleth/tree/master/dev/clustering/jetty/result-2023-08-18.txt
 
 Jetty module `session-store-jdbc-extended` has 2 additional properties:
  - `jetty.session.lockTime.millis` allow to configure delay between session persistence and loading.

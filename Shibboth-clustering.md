@@ -87,7 +87,8 @@ jetty.session.flushOnResponseCommit=true
 5. Add MySQL JDBC driver
 
 ```
-wget https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar -p /opt/gluu/jetty/idp/lib/ext
+cd /opt/gluu/jetty/idp/lib/ext
+wget https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar
 ```
 6. Isntall MySQL server if needed
 ```

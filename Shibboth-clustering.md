@@ -108,9 +108,8 @@ EXIT;
 9. `tail -f 2023_08_18.jetty.log`
 10. Open https://samltest.id/start-idp-test and trigger login.
 
-Jetty module `session-store-jdbc-extended` has 2 additional properties:
+Jetty module `session-store-jdbc-extended` has additional properties:
  - `jetty.session.lockTime.millis` allow to configure delay between session persistence and loading.
- - `jetty.session.serialization.log.skipped` allow to specify if module should log skipped (un-serialized) objects and their classes.
 
 # Benchmarking
 

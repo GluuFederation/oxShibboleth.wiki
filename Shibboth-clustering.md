@@ -62,7 +62,6 @@ su - jetty
 jetty.session.savePeriod.seconds=10
 #jetty.session.lockTime.millis=0
 #jetty.session.delayTime.millis=0
-#jetty.session.serialization.log.skipped=true
 #jetty.session.serialization.compress.data=false
 
 ...
@@ -124,7 +123,7 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 
 ![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_compression.png)
 
-- CPU usage: Min: 77.5 Mean: 85.5 Max 92.0
+- CPU usage: 61.7
 
 [Detailed server load](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_compression_cpu.png)
 
@@ -135,12 +134,22 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 
 ![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_no_compression.png)
 
-- CPU usage: Min: 75.6 Mean: 80.4 Max 85.3
+- CPU usage: 51.2
 
 [Detailed server load](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_70_pods_2_no_compression_cpu.png)
 
+3. Test with 2 IDP instances with sessions serialization and session data compression off:
 
-3. Test with 2 IDP instances without sessions serialization but with sticky sessions:
+- Number of threads: 90
+- Loop count: 250
+
+![](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_90_pods_2_no_compression.png)
+
+- CPU usage: 64.2
+
+[Detailed server load](https://github.com/GluuFederation/oxShibboleth/blob/master/dev/clustering/img/jetty_session_threads_90_pods_2_no_compression_cpu.png)
+
+4. Test with 2 IDP instances without sessions serialization but with sticky sessions:
 
 - Number of threads: 70
 - Loop count: 250
@@ -153,8 +162,8 @@ In this testing test server has 8 CPU and 32 GiB of memory.
 
 ## Result description
 
-1. IDP with session serialization works well but this adds additional CPU usage (2.5 times higher).
-2. Req/sec in both approach has difference in 3 req/sec. This is result of higher CPU usage.
+1. IDP with session serialization works well but this adds additional CPU usage (2 times higher).
+2. Req/sec in both approach almost the same.
 3. The main issue with IDP session is session objects size. Serialized data size is 70 KiB (compresses 30 KiB). As result serialization/de-serialization requires a lot of CPU resources. It's possible to significantly reduce CPU load by implementing `Externalizable` interface in serializable objects. This should allows to get similar CPU load picture in compare to tests with sticky sessions.
 4. According to MySQL CPU usage sessions serialization not adds big DB load. Also it's possible to store IDP session data and oxAuth session data in second DB if needed.
 
